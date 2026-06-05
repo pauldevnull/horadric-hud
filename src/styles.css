@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes terror-flicker {
+  0%, 100% {
+    color: #bf3030;
+    text-shadow: 0 0 10px rgba(200, 50, 50, 0.28);
+  }
+  50% {
+    color: #d64848;
+    text-shadow: 0 0 14px rgba(220, 70, 70, 0.42);
+  }
+}
+
+.terror-label {
+  animation: terror-flicker 3.2s ease-in-out infinite;
+}
