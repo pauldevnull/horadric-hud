@@ -11,6 +11,7 @@ export interface ClassBreakpoints {
   label: string;
   fcr: Breakpoint[];
   fhr: Breakpoint[];
+  fbr: Breakpoint[];
 }
 
 export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
@@ -39,6 +40,14 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 142, frames: 6 },
       { pct: 280, frames: 5 },
     ],
+    fbr: [
+      { pct: 0, frames: 7 },
+      { pct: 7, frames: 6 },
+      { pct: 15, frames: 5 },
+      { pct: 27, frames: 4 },
+      { pct: 48, frames: 3 },
+      { pct: 86, frames: 2, common: true },
+    ],
   },
   paladin: {
     id: "paladin",
@@ -60,6 +69,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 48, frames: 5, common: true },
       { pct: 86, frames: 4, common: true },
       { pct: 200, frames: 3 },
+    ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
     ],
   },
   necromancer: {
@@ -85,6 +100,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 86, frames: 6, common: true },
       { pct: 152, frames: 5 },
     ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
+    ],
   },
   barbarian: {
     id: "barbarian",
@@ -106,6 +127,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 48, frames: 5, common: true },
       { pct: 86, frames: 4, common: true },
       { pct: 200, frames: 3 },
+    ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
     ],
   },
   amazon: {
@@ -133,6 +160,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 174, frames: 4 },
       { pct: 600, frames: 3 },
     ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
+    ],
   },
   assassin: {
     id: "assassin",
@@ -153,6 +186,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 48, frames: 5, common: true },
       { pct: 86, frames: 4, common: true },
       { pct: 200, frames: 3 },
+    ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
     ],
   },
   druid: {
@@ -178,6 +217,12 @@ export const CLASS_BREAKPOINTS: Record<D2Class, ClassBreakpoints> = {
       { pct: 56, frames: 7 },
       { pct: 86, frames: 6, common: true },
       { pct: 152, frames: 5 },
+    ],
+    fbr: [
+      { pct: 0, frames: 5 },
+      { pct: 13, frames: 4 },
+      { pct: 32, frames: 3, common: true },
+      { pct: 86, frames: 2, common: true },
     ],
   },
 };

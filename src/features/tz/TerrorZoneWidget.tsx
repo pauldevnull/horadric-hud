@@ -156,13 +156,13 @@ export function TerrorZoneWidget() {
     let t2: ReturnType<typeof setTimeout> | undefined;
     let t3: ReturnType<typeof setTimeout> | undefined;
 
-    // diablo2.io publishes next-zone data ~45s after each TZ boundary.
-    // Fetch at 45s to catch it as soon as it lands; retry at 65s if the first was too early.
+    // diablo2.io publishes next-zone data ~1 minute after each TZ boundary.
+    // Fetch at 60s; retry at 90s if the first was too early.
     function scheduleTZFetches() {
       const msUntil = msUntilNextTZ();
-      t1 = setTimeout(fetch, msUntil + 45_000);   // 45s after boundary — data should be live
-      t2 = setTimeout(fetch, msUntil + 65_000);   // retry in case 45s was slightly early
-      t3 = setTimeout(scheduleTZFetches, msUntil + 65_001); // re-arm for next boundary
+      t1 = setTimeout(fetch, msUntil + 60_000);   // 60s after boundary
+      t2 = setTimeout(fetch, msUntil + 90_000);   // retry if 60s was too early
+      t3 = setTimeout(scheduleTZFetches, msUntil + 90_001); // re-arm for next boundary
     }
 
     scheduleTZFetches();

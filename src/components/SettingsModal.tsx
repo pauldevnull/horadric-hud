@@ -7,13 +7,16 @@ interface Props {
 }
 
 export function SettingsModal({ onClose }: Props) {
-  const { d2rwToken, d2rwContact, setD2rwToken, setD2rwContact } = useSettingsStore();
+  const { d2rwToken, d2rwContact, mfRaw, setD2rwToken, setD2rwContact, setMfRaw } = useSettingsStore();
   const [token, setToken] = useState(d2rwToken);
   const [contact, setContact] = useState(d2rwContact);
+  const [mf, setMf] = useState(mfRaw.toString());
 
   function save() {
     setD2rwToken(token.trim());
     setD2rwContact(contact.trim());
+    const parsed = parseInt(mf, 10);
+    setMfRaw(isNaN(parsed) || parsed < 0 ? 0 : Math.min(parsed, 800));
     onClose();
   }
 
@@ -69,6 +72,25 @@ export function SettingsModal({ onClose }: Props) {
               placeholder="your@email.com"
               className="bg-stone-800 border border-stone-700 rounded px-2 py-1.5 text-xs text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/60"
             />
+          </div>
+        </div>
+
+        <hr className="border-stone-700" />
+
+        {/* Magic Find */}
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-medium text-stone-300">Magic Find</p>
+          <div className="flex items-center gap-2">
+            <input
+              type="number"
+              min={0}
+              max={800}
+              value={mf}
+              onChange={(e) => setMf(e.target.value)}
+              placeholder="0"
+              className="w-24 bg-stone-800 border border-stone-700 rounded px-2 py-1.5 text-xs text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/60"
+            />
+            <span className="text-[10px] text-stone-500">% (0 to hide widget)</span>
           </div>
         </div>
 

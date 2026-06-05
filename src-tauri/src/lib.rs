@@ -4,6 +4,7 @@ use tauri::{
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
 };
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+use sysinfo::{ProcessesToUpdate, System};
 
 #[tauri::command]
 fn set_always_on_top<R: Runtime>(window: tauri::Window<R>, on_top: bool) {
@@ -13,6 +14,20 @@ fn set_always_on_top<R: Runtime>(window: tauri::Window<R>, on_top: bool) {
 #[tauri::command]
 fn start_window_drag<R: Runtime>(window: tauri::Window<R>) {
     let _ = window.start_dragging();
+}
+
+#[tauri::command]
+fn set_cursor_passthrough<R: Runtime>(window: tauri::Window<R>, passthrough: bool) {
+    let _ = window.set_ignore_cursor_events(passthrough);
+}
+
+#[tauri::command]
+fn is_game_running() -> bool {
+    let mut sys = System::new();
+    sys.refresh_processes(ProcessesToUpdate::All);
+    sys.processes().values().any(|p| {
+        p.name().to_string_lossy().eq_ignore_ascii_case("D2R.exe")
+    })
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -100,7 +115,7 @@ pub fn run() {
 
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![set_always_on_top, start_window_drag])
+        .invoke_handler(tauri::generate_handler![set_always_on_top, start_window_drag, is_game_running, set_cursor_passthrough])
         .run(tauri::generate_context!())
         .expect("error while running Horadric HUD");
 }
