@@ -37,7 +37,7 @@ export function SettingsModal({ onClose }: Props) {
         <div className="flex flex-col gap-2">
           <p className="text-xs font-medium text-stone-300">Terror Zone — d2runewizard.com</p>
           <p className="text-[10px] text-stone-500 leading-relaxed">
-            Chronicle fetches the current terror zone from the community tracker. A free API
+            Horadric HUD fetches the current terror zone from the community tracker. A free API
             token is required.{" "}
             <a
               href="https://d2runewizard.com/integration"

@@ -22,7 +22,7 @@ export function TitleBar() {
       >
         <GripVertical size={14} className="text-stone-500" />
         <span className="text-xs font-semibold tracking-widest text-amber-500/80 uppercase">
-          Chronicle
+          Horadric HUD
         </span>
       </div>
 

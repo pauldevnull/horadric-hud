@@ -38,7 +38,7 @@ pub fn run() {
                 let _ = window.show();
             }
 
-            // Global hotkey: Ctrl+Shift+C — toggle Chronicle overlay visibility
+            // Global hotkey: Ctrl+Shift+C — toggle Horadric HUD overlay visibility
             let toggle_shortcut = Shortcut::new(
                 Some(Modifiers::CONTROL | Modifiers::SHIFT),
                 Code::KeyC,

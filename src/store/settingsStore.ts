@@ -16,6 +16,6 @@ export const useSettingsStore = create<SettingsState>()(
       setD2rwToken: (token) => set({ d2rwToken: token }),
       setD2rwContact: (email) => set({ d2rwContact: email }),
     }),
-    { name: "chronicle-settings" }
+    { name: "horadric-hud-settings" }
   )
 );
